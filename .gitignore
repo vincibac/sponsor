@@ -1,0 +1,13 @@
+.migliora-media/
+prototypes/milkshake/.milkshake-cutout/
+prototypes/milkshake/.milkshake-smooth/
+
+# Milkshake: materiali di lavorazione che la pagina non usa
+prototypes/milkshake/frame milkshake/
+prototypes/milkshake/dist/assets/fruit-protein/*
+!prototypes/milkshake/dist/assets/fruit-protein/*-contour.webm
+!prototypes/milkshake/dist/assets/fruit-protein/*-contour-start.webp
+!prototypes/milkshake/dist/assets/fruit-protein/*-contour-animation.webp
+!prototypes/milkshake/dist/assets/fruit-protein/fruit-*.webp
+!prototypes/milkshake/dist/assets/fruit-protein/track-athlete.webp
+!prototypes/milkshake/dist/assets/fruit-protein/training-lifestyle.webp
