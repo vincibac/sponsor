@@ -83,20 +83,35 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             name: 'Æthera Spa',
             guideUrl: 'prototypes/spa/guida.html',
-            kind: 'Sito per attività · Esperienza immersiva',
+            kind: 'Sito per attività · Percorso 3D interattivo',
             image: 'prototypes/spa/assets/posters/poster_01.webp',
             url: 'prototypes/spa/index.html',
-            description: 'Una passeggiata video immersiva in prima persona tra le cinque sale della SPA: vasche termali, bordo vasca, giardino segreto, suite botanica e santuario di coppia.',
+            description: 'Un percorso completo in 3D navigabile stanza dopo stanza: Sala d’Acqua con increspature al tocco, Grotta Blu con cascata e idromassaggio, Giardino Segreto, Suite Massaggi e Galleria dell’Acqua.',
             features: [
-                'Loop ambientali 1080p e camminate in prima persona tra le 5 tappe della SPA.',
-                'Mini-planimetria SVG interattiva, scrubber del tour e modalità passeggiata continua.',
-                'Cambio atmosfera luminosa (Mattino, Ora dorata, Ora blu) e audio spaziale generativo.',
-                'Wellness Journey Builder per comporre il proprio rituale con richiesta prenotazione dimostrativa.'
+                'Architettura 3D in tempo reale (Three.js) con 6 ambienti collegati e pannelli informativi nello spazio.',
+                'Doppia modalità di visita: bottoni sospesi nelle stanze con sguardo libero oppure visita scorrendo.',
+                'Illuminazione globale dinamica tra Mattino, Tramonto e Sera con acqua e piante interattive.',
+                'Modulo dimostrativo nella Galleria finale per scegliere il rituale, la data e l’orario.'
             ],
-            note: 'Copia locale indipendente: la richiesta di prenotazione nel drawer è simulata e non invia dati esterni.'
+            note: 'Copia locale indipendente: il modulo di prenotazione mostra una conferma simulata e non invia dati esterni.'
         },
-        ...Array.from({ length: 3 }, (_, index) => ({
-            name: `Prossimo progetto ${String(index + 4).padStart(2, '0')}`,
+        {
+            name: 'LUMINA Multisala',
+            guideUrl: 'prototypes/lumina/guida.html',
+            kind: 'Sito per attività · Biglietteria 3D interattiva',
+            image: 'prototypes/lumina/assets/web/esterno-1200.webp',
+            url: 'prototypes/lumina/index.html',
+            description: 'La biglietteria di un cinema con cinque sale: si sceglie il film, si guarda l’edificio dall’alto, si entra in sala e si prova ogni poltrona in prima persona prima di prenotarla.',
+            features: [
+                'Cinque film con filtri per genere, orari e posti rimasti.',
+                'Pianta 3D del multisala con cinque sale e 282 poltrone selezionabili.',
+                'Vista dal sedile scelto: schermo in prospettiva reale e sguardo libero a 360°.',
+                'Riepilogo con più posti e bar, e biglietto finale con codice QR dimostrativo.'
+            ],
+            note: 'Copia locale indipendente: la prenotazione è simulata, non invia dati e non addebita importi.'
+        },
+        ...Array.from({ length: 2 }, (_, index) => ({
+            name: `Prossimo progetto ${String(index + 5).padStart(2, '0')}`,
             kind: 'Sito per attività · In preparazione',
             description: 'Questo spazio è riservato a un futuro sito per un’attività commerciale.',
             features: [],

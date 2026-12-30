@@ -1,0 +1,21 @@
+.guide-top { border-bottom-color: #5b4330; }
+.guide-top strong { color: #f0b264; }
+.story { background: #eadfcd; color: #231811; }
+.story > .eyebrow { color: #8a4f13; }
+.live-card { background: #231811; color: #f7ecdc; border-left-color: #f0b264; }
+.demo-note { font-weight: 650; color: #6b3f14; }
+.demo-pane { background: #17120e; }
+.pane-head { color: #f0cfa0; }
+.pane-head button { border-color: #8a6a45; }
+/* La chiusura della vetrina sta nell'angolo: lasciale posto. */
+.guide-top { padding-right: 5rem; }
+@media (max-width: 900px) {
+  .tour { grid-template-rows: minmax(0, 46%) minmax(0, 54%); }
+  .tour .story { padding: .8rem 1.1rem; }
+  .story > .eyebrow { display: none; }
+  .story h1 { font-size: 1.4rem; }
+  .story h2 { font-size: 1.05rem; }
+  .guide-pages { overflow: auto; }
+  .live-card { padding: .55rem .8rem; }
+  .live-card h3 { font-size: 1.05rem; margin: .1rem 0; }
+}

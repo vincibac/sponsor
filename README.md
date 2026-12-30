@@ -11,6 +11,7 @@ Apri `index.html` per il portale principale.
   - `prototypes/wine/`: Cantina Vespera (sito + `guida.html`, `guida.css`, `guida.js`, `wine-admin.js`).
   - `prototypes/barberia/`: Forbici & Pettini (sito cliente `index.html`, vista admin `staff.html` + `guida.html`, `guida.js`).
   - `prototypes/spa/`: Æthera Spa (passeggiata video immersiva 1080p + `guida.html`, `guida.css`, `guida.js`).
+  - `prototypes/lumina/`: LUMINA Multisala, biglietteria di un cinema in 3D (sito + `guida.html`, `guida.css`, `guida.js`; sorgenti in `src/`, istruzioni nel suo `README.md`).
   - `prototypes/firma/`: macchina da caffè FIRMA, animazione a fotogrammi.
   - `prototypes/aikon/`: orologio Aikon, animazione a fotogrammi.
   - `prototypes/milkshake/`: landing page Fruit Protein con animazioni video.

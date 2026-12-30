@@ -1,268 +1,133 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-luce="morning">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#101c1a" />
-  <meta name="description" content="Æthera Spa — Passeggiata video immersiva in prima persona tra le vasche termali, il giardino segreto e le suite massaggi." />
-  <title>ÆTHERA SPA — Passeggiata Immersiva</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css" />
-  <script type="module" src="./main.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14231f">
+<title>Æthera Spa · Il Percorso Completo in 3D</title>
+<meta name="description" content="Attraversa in 3D tutti gli ambienti di Æthera Spa: Sala d’Acqua, Grotta Blu con cascata, Giardino Segreto, Massaggi e Galleria.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div
-    class="spa-app"
-    id="spa-app"
-    data-station="vasche"
-    data-walk-state="idle"
-    data-walk-vector="forward"
-    data-atmosphere="morning"
-  >
-    <!-- Preloader Overlay -->
-    <div class="preloader" id="preloader" aria-live="polite" aria-busy="true">
-      <div class="preloader-inner">
-        <p class="preloader-brand">Æthera<span>SPA</span></p>
-        <p class="preloader-status" id="preloader-status">Preparazione della passeggiata…</p>
-        <div class="preloader-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="preloader-bar">
-          <div class="preloader-fill" id="preloader-fill"></div>
-        </div>
-        <strong class="preloader-pct" id="preloader-pct">0%</strong>
-      </div>
+<canvas id="scena" aria-hidden="true"></canvas>
+<div id="pannelli"></div>
+<main id="fogli">
+  <section class="pannello apertura" id="ingresso" data-lato="sinistra" data-quota="basso">
+    <span class="tappa">01 · Ingresso Termale</span>
+    <h1>La spa si attraversa,<br>stanza dopo stanza.</h1>
+    <p>Vasche a 36 gradi, una grotta blu con cascata, corte d’ulivi e massaggi nel rovere: un unico percorso continuo in 3D.</p>
+    <div class="azioni">
+      <a class="pieno" href="#vasche" data-vai="1">Inizia la visita</a>
+      <a href="#prenota" data-vai="5">Prenota</a>
     </div>
+  </section>
 
-    <!-- Single Full-Viewport Video Stage (100vw x 100svh, zero page scroll) -->
-    <main class="stage" id="stage" aria-label="Passeggiata video interattiva in Æthera Spa">
-      <div class="video-rig" id="video-rig">
-        <div class="poster-backdrop" id="poster-backdrop" aria-hidden="true"></div>
-        <video class="scene-video is-active" id="vid-a" muted playsinline preload="auto"></video>
-        <video class="scene-video" id="vid-b" muted playsinline preload="auto"></video>
-        <video class="scene-video" id="vid-tour" muted playsinline loop preload="metadata"></video>
-        <div class="atmo-grade" id="atmo-grade" aria-hidden="true"></div>
+  <section class="pannello" id="vasche" data-lato="sinistra">
+    <span class="tappa">02 · La Sala d’Acqua</span>
+    <h2>Vasche &amp; Colonnato</h2>
+    <p>Acqua minerale a 36 gradi sotto il grande lucernario e lettini in teak lungo la parete più quieta. Sfiora l’acqua per incresparla.</p>
+    <ul class="riti">
+      <li><a href="#prenota" data-vai="5" data-rito="vasche"><b>Percorso delle due vasche</b><span>90 min</span><span>55 €</span></a></li>
+      <li><a href="#prenota" data-vai="5" data-rito="lavanda"><b>Sosta &amp; infuso alla lavanda</b><span>30 min</span><span>25 €</span></a></li>
+    </ul>
+    <div class="azioni">
+      <a class="pieno" href="#prenota" data-vai="5" data-rito="vasche">Prenota</a>
+    </div>
+  </section>
+
+  <section class="pannello blu" id="cascata" data-lato="sinistra">
+    <span class="tappa">03 · Oltre il varco azzurro</span>
+    <h2>Grotta Blu</h2>
+    <p>Una cascata scende dalla roccia dentro l’idromassaggio a 37 gradi, sotto una finestra tonda aperta sul cielo. Di giorno entra il sole, la sera restano le luci blu e le stelle.</p>
+    <ul class="riti">
+      <li><a href="#prenota" data-vai="5" data-rito="cascata"><b>Idromassaggio &amp; cascata</b><span>45 min</span><span>40 €</span></a></li>
+    </ul>
+    <div class="azioni">
+      <a class="pieno" href="#prenota" data-vai="5" data-rito="cascata">Prenota</a>
+    </div>
+  </section>
+
+  <section class="pannello" id="giardino" data-lato="destra">
+    <span class="tappa">04 · Corte Esterna</span>
+    <h2>Il Giardino Segreto</h2>
+    <p>Lastre irregolari di pietra chiara su ghiaia di fiume, ulivi, mirto e panca contemplativa. Cambia l’ora del giorno e osserva la luce trasformare corte e cabine.</p>
+    <dl><div><dt>Camminata sensoriale &amp; tisana</dt><dd>35 min · 30 €</dd></div></dl>
+    <div class="luci" role="group" aria-label="Ora del giorno">
+      <button type="button" data-luce="morning" aria-pressed="true">Mattino</button>
+      <button type="button" data-luce="sunset" aria-pressed="false">Tramonto</button>
+      <button type="button" data-luce="evening" aria-pressed="false">Sera</button>
+    </div>
+    <div class="azioni">
+      <a class="pieno" href="#prenota" data-vai="5" data-rito="giardino">Prenota</a>
+    </div>
+  </section>
+
+  <section class="pannello" id="massaggi" data-lato="sinistra">
+    <span class="tappa">05 · Suite Botanica</span>
+    <h2>Massaggi</h2>
+    <p>Rovere, lino e la vetrata aperta sul giardino. I due lettini affiancati accolgono un ospite o una coppia.</p>
+    <ul class="riti">
+      <li><a href="#prenota" data-vai="5" data-rito="massaggio"><b>Olistico botanico</b><span>50 min</span><span>85 €</span></a></li>
+      <li><a href="#prenota" data-vai="5" data-rito="coppia"><b>Rituale di coppia</b><span>80 min</span><span>165 €</span></a></li>
+    </ul>
+    <div class="azioni">
+      <a class="pieno" href="#prenota" data-vai="5" data-rito="massaggio">Prenota</a>
+    </div>
+  </section>
+
+  <section class="pannello" id="prenota" data-lato="destra">
+    <span class="tappa">06 · Galleria dell’Acqua</span>
+    <h2>Prenota il tuo percorso</h2>
+    <form id="modulo">
+      <fieldset><legend>Rituale scelto</legend>
+        <label><input type="radio" name="rito" value="vasche" data-nome="Percorso delle due vasche (90 min)" data-prezzo="55" checked><span>Due vasche</span></label>
+        <label><input type="radio" name="rito" value="lavanda" data-nome="Sosta &amp; infuso alla lavanda (30 min)" data-prezzo="25"><span>Lavanda</span></label>
+        <label><input type="radio" name="rito" value="cascata" data-nome="Idromassaggio &amp; cascata (45 min)" data-prezzo="40"><span>Grotta Blu</span></label>
+        <label><input type="radio" name="rito" value="giardino" data-nome="Giardino Segreto &amp; infuso (35 min)" data-prezzo="30"><span>Giardino</span></label>
+        <label><input type="radio" name="rito" value="massaggio" data-nome="Massaggio Suite Botanica (50 min)" data-prezzo="85"><span>Massaggio</span></label>
+        <label><input type="radio" name="rito" value="coppia" data-nome="Rituale d’ambra di coppia (80 min)" data-prezzo="165"><span>Di coppia</span></label>
+      </fieldset>
+      <div class="due">
+        <label>Giorno<select id="giorno"></select></label>
+        <label>Ora<select id="ora"><option>10:00</option><option>12:30</option><option>15:00</option><option>17:30</option><option>20:00</option></select></label>
       </div>
+      <p id="riepilogo" aria-live="polite"></p>
+      <button class="pieno" type="submit">Richiedi disponibilità</button>
+      <p id="esito" role="status" hidden></p>
+    </form>
+  </section>
+</main>
 
-      <!-- Subtle Cursor Lantern & Architectural Vignette -->
-      <div class="lantern" id="lantern" aria-hidden="true"></div>
-      <div class="stage-vignette" aria-hidden="true"></div>
+<!-- Bottoni sospesi nelle stanze: main.js li aggancia ai luoghi veri -->
+<nav id="varchi" aria-label="Stanze raggiungibili da qui"></nav>
+<p id="scia" aria-live="polite"><span id="dove"></span><i aria-hidden="true"></i><span>Scorri per <b id="poi"></b></span></p>
+<div id="comandi">
+  <button type="button" id="info" aria-pressed="true"><span>Nascondi info</span></button>
+  <button type="button" id="modo" aria-pressed="false"><i aria-hidden="true"></i><span>Visita scorrendo</span></button>
+</div>
+<div id="stacco"></div>
 
-      <!-- Choreographed Editorial Room Presence -->
-      <div class="room-presence" id="room-presence" aria-live="polite">
-        <span class="presence-kicker" id="presence-kicker">01 / 05 · INGRESSO TERMALE · VASCHE A SFIORO</span>
-        <h1 class="presence-title" id="presence-title">La Sala d’Acqua</h1>
-        <p class="presence-sub" id="presence-sub">
-          Due specchi d’acqua minerale a 36°C sotto il lucernario, tra palme e lavanda.
-        </p>
-      </div>
-
-      <!-- Live Kinetic Indicator Shown While Walking -->
-      <div class="walk-kinetic-pill" id="walk-kinetic-pill" aria-hidden="true">
-        <span class="kinetic-pulse"></span>
-        <span class="kinetic-text" id="kinetic-text">Camminando lungo il bordo vasca…</span>
-        <strong class="kinetic-pct" id="kinetic-pct">0%</strong>
-      </div>
-
-      <!-- In-World Directional Portals & Sensory Spots -->
-      <div class="spatial-markers" id="spatial-markers" aria-label="Passaggi e dettagli nella stanza"></div>
-
-      <!-- Floating Sensory Whisper Card -->
-      <article class="spot-whisper" id="spot-whisper" hidden aria-live="polite">
-        <button type="button" class="whisper-close" id="whisper-close" aria-label="Chiudi dettaglio">×</button>
-        <p class="whisper-kicker">DETTAGLIO SENSORIALE</p>
-        <h2 class="whisper-title" id="whisper-title">Acqua Termale 36°C</h2>
-        <p class="whisper-text" id="whisper-text"></p>
-        <button type="button" class="whisper-add" id="whisper-add">+ Aggiungi al tuo rituale</button>
-      </article>
-    </main>
-
-    <!-- Top Floating Sensory Bar -->
-    <header class="hud-top" id="hud-top">
-      <div class="brand-cluster">
-        <button type="button" class="brand" id="brand-home" aria-label="Torna all'ingresso della Sala d'Acqua">
-          Æthera<span>SPA</span>
-        </button>
-        <div class="room-crumb">
-          <span class="crumb-index" id="crumb-index">01 / 05</span>
-          <span class="crumb-sep" aria-hidden="true">·</span>
-          <span class="crumb-name" id="crumb-name">La Sala d’Acqua</span>
-        </div>
-      </div>
-
-      <div class="top-controls" role="toolbar" aria-label="Controlli atmosfera e percorso">
-        <div class="atmo-pill" role="group" aria-label="Atmosfera luminosa">
-          <button type="button" class="atmo-btn active" data-atmo="morning" aria-pressed="true">Mattino</button>
-          <button type="button" class="atmo-btn" data-atmo="golden" aria-pressed="false">Ora dorata</button>
-          <button type="button" class="atmo-btn" data-atmo="blue" aria-pressed="false">Ora blu</button>
-        </div>
-
-        <button type="button" class="icon-pill" id="audio-toggle" aria-pressed="false" title="Attiva suono ambiente spaziale">
-          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="pill-label">Suono</span>
-        </button>
-
-        <button type="button" class="icon-pill" id="pure-view-btn" aria-pressed="false" title="Nascondi interfaccia">
-          <span class="pill-label">Vista pura</span>
-        </button>
-
-        <button type="button" class="ritual-pill" id="ritual-open-btn" aria-expanded="false" aria-controls="ritual-drawer">
-          <span>Il tuo rituale</span>
-          <strong class="ritual-count" id="ritual-count">1</strong>
-        </button>
-      </div>
-    </header>
-
-    <button type="button" class="exit-pure-btn" id="exit-pure-btn" hidden>Mostra guida · ESC</button>
-
-    <!-- Bottom Architectural Promenade & Scrubber HUD -->
-    <footer class="hud-bottom" id="hud-bottom">
-      <!-- Live Interactive SVG Architectural Mini-Floorplan -->
-      <div class="minimap-card" aria-label="Mappa interattiva della SPA">
-        <div class="minimap-head">
-          <span>PERCORSO SPA</span>
-          <strong id="minimap-room-tag">TAPPA 01</strong>
-        </div>
-        <svg class="minimap-svg" viewBox="0 0 100 100" role="group" aria-label="Planimetria navigabile">
-          <rect x="8" y="38" width="34" height="46" rx="3" class="map-zone" />
-          <rect x="40" y="12" width="30" height="28" rx="3" class="map-zone map-zone-garden" />
-          <rect x="62" y="36" width="28" height="24" rx="3" class="map-zone" />
-          <rect x="48" y="64" width="30" height="24" rx="3" class="map-zone" />
-          <path
-            d="M 22 72 L 34 48 C 40 36, 46 28, 54 26 C 64 28, 72 38, 76 48 C 75 60, 70 72, 62 78 C 45 82, 28 80, 22 72"
-            class="map-path"
-          />
-
-          <g id="map-traveler" transform="translate(22 72)">
-            <path d="M 0 0 L -8 -16 A 17 17 0 0 1 8 -16 Z" class="map-fov" id="map-fov" />
-            <circle r="3.4" class="map-you" />
-          </g>
-
-          <g class="map-node active" data-map-station="vasche" transform="translate(22 72)" role="button" tabindex="0" aria-label="Ingresso Sala d'Acqua">
-            <circle r="6" class="map-hit" /><circle r="2.2" class="map-dot" />
-            <text x="-1" y="11" text-anchor="middle">01</text>
-          </g>
-          <g class="map-node" data-map-station="relax" transform="translate(34 48)" role="button" tabindex="0" aria-label="Bordo Vasca e Lettini">
-            <circle r="6" class="map-hit" /><circle r="2.2" class="map-dot" />
-            <text x="-9" y="3" text-anchor="middle">02</text>
-          </g>
-          <g class="map-node" data-map-station="giardino" transform="translate(54 26)" role="button" tabindex="0" aria-label="Il Giardino Segreto">
-            <circle r="6" class="map-hit" /><circle r="2.2" class="map-dot" />
-            <text x="0" y="-7" text-anchor="middle">03</text>
-          </g>
-          <g class="map-node" data-map-station="suite" transform="translate(76 48)" role="button" tabindex="0" aria-label="Suite Botanica Massaggi">
-            <circle r="6" class="map-hit" /><circle r="2.2" class="map-dot" />
-            <text x="10" y="3" text-anchor="middle">04</text>
-          </g>
-          <g class="map-node" data-map-station="santuario" transform="translate(62 78)" role="button" tabindex="0" aria-label="Santuario Rituali di Coppia">
-            <circle r="6" class="map-hit" /><circle r="2.2" class="map-dot" />
-            <text x="0" y="11" text-anchor="middle">05</text>
-          </g>
-        </svg>
-      </div>
-
-      <!-- Center Station Bar + Interactive Walkthrough Scrubber -->
-      <div class="promenade-center">
-        <div class="station-nav-row">
-          <button type="button" class="step-arrow" id="prev-station" aria-label="Cammina indietro">←</button>
-          <div class="room-tabs" role="tablist" aria-label="Tappe della passeggiata SPA">
-            <button type="button" class="room-tab active" data-station-btn="vasche" role="tab" aria-selected="true">
-              <span>01</span> Sala d’Acqua
-            </button>
-            <button type="button" class="room-tab" data-station-btn="relax" role="tab" aria-selected="false">
-              <span>02</span> Bordo Vasca
-            </button>
-            <button type="button" class="room-tab" data-station-btn="giardino" role="tab" aria-selected="false">
-              <span>03</span> Giardino
-            </button>
-            <button type="button" class="room-tab" data-station-btn="suite" role="tab" aria-selected="false">
-              <span>04</span> Suite Botanica
-            </button>
-            <button type="button" class="room-tab" data-station-btn="santuario" role="tab" aria-selected="false">
-              <span>05</span> Santuario
-            </button>
-          </div>
-          <button type="button" class="step-arrow" id="next-station" aria-label="Cammina avanti">→</button>
-        </div>
-
-        <div class="scrubber-row">
-          <span class="scrubber-label" id="scrubber-label">PASSEGGIATA INTERATTIVA</span>
-          <input
-            type="range"
-            id="tour-scrubber"
-            class="tour-scrubber"
-            min="0"
-            max="1000"
-            value="0"
-            aria-label="Scorri lungo l'intero video della passeggiata nella SPA"
-          />
-          <span class="scrubber-time" id="scrubber-time">01 / 05</span>
-        </div>
-      </div>
-
-      <!-- Right Continuous Tour Film & Hint -->
-      <div class="promenade-right">
-        <button type="button" class="autowalk-btn" id="tour-toggle-btn" aria-pressed="false">
-          <span class="autowalk-dot" aria-hidden="true"></span>
-          <span id="tour-toggle-label">Passeggiata continua</span>
-        </button>
-        <p class="gesture-hint" id="gesture-hint">
-          Usa la rotella, i varchi nello spazio o il cursore per camminare nella SPA
-        </p>
-      </div>
-    </footer>
-
-    <!-- Translucent Wellness Journey Builder Side Drawer -->
-    <aside class="ritual-drawer" id="ritual-drawer" aria-labelledby="ritual-title" hidden>
-      <div class="drawer-head">
-        <div>
-          <p class="drawer-kicker">WELLNESS JOURNEY BUILDER</p>
-          <h2 id="ritual-title">Crea il tuo <i>rituale.</i></h2>
-        </div>
-        <button type="button" class="drawer-close" id="ritual-close-btn" aria-label="Chiudi">×</button>
-      </div>
-      <p class="drawer-intro">
-        Seleziona i trattamenti mentre cammini tra gli ambienti. Clicca su una voce per recarti direttamente nella sua sala.
-      </p>
-
-      <div class="ritual-list" id="ritual-list"></div>
-
-      <div class="ritual-summary">
-        <div class="summary-row">
-          <div>
-            <span>Durata complessiva</span>
-            <strong id="ritual-duration">1h 30m</strong>
-          </div>
-          <div>
-            <span>Valore indicativo</span>
-            <strong id="ritual-price">€55</strong>
-          </div>
-        </div>
-
-        <form class="ritual-form" id="ritual-form">
-          <div class="form-grid">
-            <label>
-              <span>Data</span>
-              <input type="date" id="booking-date" required />
-            </label>
-            <label>
-              <span>Orario</span>
-              <select id="booking-slot">
-                <option value="10:00">Mattino · 10:00</option>
-                <option value="14:30">Pomeriggio · 14:30</option>
-                <option value="18:30">Ora Dorata · 18:30</option>
-                <option value="20:30">Ora Blu Privata · 20:30</option>
-              </select>
-            </label>
-          </div>
-          <label>
-            <span>Ospite / Dedica</span>
-            <input type="text" id="booking-name" placeholder="Nome ospite o dedica voucher" required />
-          </label>
-          <button type="submit" class="ritual-submit">Richiedi prenotazione riservata</button>
-          <p class="booking-confirm" id="booking-confirm" hidden></p>
-        </form>
-      </div>
-    </aside>
+<header>
+  <a class="marchio" href="#ingresso" data-vai="0" aria-label="Æthera Spa, torna all’ingresso">Æthera</a>
+  <div class="barra-destra">
+    <nav id="menu" aria-label="Stanze della spa">
+      <a href="#ingresso" data-vai="0">Ingresso</a>
+      <a href="#vasche" data-vai="1">Vasche</a>
+      <a href="#cascata" data-vai="2">Idromassaggio</a>
+      <a href="#giardino" data-vai="3">Giardino</a>
+      <a href="#massaggi" data-vai="4">Massaggi</a>
+      <a href="#prenota" data-vai="5">Prenota</a>
+    </nav>
+    <div class="luci-rapide" role="group" aria-label="Luce della spa">
+      <button type="button" data-luce="morning" aria-pressed="true" title="Luce del mattino">Mattino</button>
+      <button type="button" data-luce="sunset" aria-pressed="false" title="Luce del tramonto">Tramonto</button>
+      <button type="button" data-luce="evening" aria-pressed="false" title="Luce della sera">Sera</button>
+    </div>
   </div>
+</header>
+
+<div id="velo"><p>Æthera</p><span id="load-text" role="status">Apro il percorso in 3D</span></div>
+<script defer src="spa-3d.bundle.js"></script>
 </body>
 </html>

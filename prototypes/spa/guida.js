@@ -36,16 +36,17 @@
   });
 
   const stations = {
-    vasche: ['01 · La Sala d’Acqua', 'Ingresso termale con due specchi d’acqua minerale a 36°C sotto il lucernario. Clicca i varchi luminosi o usa le frecce per camminare nella SPA.'],
-    relax: ['02 · Bordo Vasca & Colonnato', 'I lettini anatomici costeggiano l’acqua davanti alle vetrate aperte. Da qui puoi varcare la soglia verso il giardino esterno.'],
-    giardino: ['03 · Il Giardino Segreto', 'Sentiero in pietra viva tra ulivi, mirto e panca contemplativa che accompagna verso le suite per i trattamenti.'],
-    suite: ['04 · Suite Botanica Massaggi', 'Cabina in rovere cannettato e luce calda affacciata sul verde, con lettini olistici riscaldati.'],
-    santuario: ['05 · Santuario Rituali di Coppia', 'Il cuore riservato della SPA, con simmetria ambrata e quiete assoluta per rituali condivisi.']
+    ingresso: ['01 · Ingresso Termale', 'Soglia sulla Sala d’Acqua con doppio specchio termale a 36°C sotto il lucernario. Clicca i varchi nello spazio, usa il menu in alto o passa alla visita scorrendo.'],
+    vasche: ['02 · Vasche & Colonnato', 'Acqua interattiva a 36°C che si increspa al passaggio del cursore, lettini in teak lungo la parete e porta-finestra aperta sul giardino.'],
+    cascata: ['03 · Grotta Blu', 'Idromassaggio a 37°C con cascata dalla roccia, finestra tonda aperta sul cielo e luci blu lungo i bordi del soffitto.'],
+    giardino: ['04 · Il Giardino Segreto', 'Corte mediterranea con lastre di pietra chiara su ghiaia di fiume, ulivi, lavanda e panche in pietra e teak. Prova a cambiare l’ora del giorno.'],
+    massaggi: ['05 · Suite Botanica Massaggi', 'Cabina in rovere e lino con due lettini affiancati, affacciata sul verde del giardino per trattamenti singoli o di coppia.'],
+    prenota: ['06 · Galleria dell’Acqua & Prenota', 'Galleria finale affacciata sul portale in travertino con riepilogo del rituale scelto e richiesta di disponibilità dimostrativa.']
   };
 
   const clientFrame = document.getElementById('client-frame');
   function updateLive(key) {
-    const item = stations[key] || stations.vasche;
+    const item = stations[key] || stations.ingresso;
     document.getElementById('spa-action-title').textContent = item[0];
     document.getElementById('spa-action-text').textContent = item[1];
     const card = document.getElementById('spa-action-title').closest('.live-card');
@@ -56,7 +57,7 @@
 
   document.querySelector('[data-reload="client"]').addEventListener('click', () => {
     clientFrame.src = clientFrame.src;
-    updateLive('vasche');
+    updateLive('ingresso');
   });
 
   window.addEventListener('message', event => {

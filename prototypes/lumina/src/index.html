@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17120e">
+<title>LUMINA · Multisala esperienziale</title>
+<meta name="description" content="Cinque sale viste dall’alto, ogni poltrona da provare in prima persona prima di prenotarla.">
+<link rel="stylesheet" href="style.css">
+<script defer src="cinema-3d.bundle.js"></script>
+</head>
+<body data-atto="esterno">
+<div class="foto" id="foto-esterno" aria-hidden="true"><img src="assets/web/esterno-2400.webp" srcset="assets/web/esterno-1200.webp 1200w, assets/web/esterno-2400.webp 2400w" sizes="max(100vw, 179vh)" alt=""></div>
+<div class="foto" id="foto-foyer" aria-hidden="true"><img src="assets/web/foyer-2400.webp" srcset="assets/web/foyer-1200.webp 1200w, assets/web/foyer-2400.webp 2400w" sizes="max(100vw, 178vh)" alt=""></div>
+<canvas id="scena" tabindex="0" role="application" aria-label="Vista 3D del cinema. Nella pianta di una sala usa le frecce per spostarti tra le poltrone e Invio per sederti; da seduto usa le frecce per guardarti intorno."></canvas>
+<p id="voce" class="nascosto" aria-live="polite"></p>
+
+<header>
+  <button type="button" id="marchio" aria-label="LUMINA, torna all’esterno">LUMINA</button>
+  <nav id="percorso" aria-label="Dove sei"></nav>
+  <button type="button" id="carrello" hidden></button>
+</header>
+
+<main>
+<section id="esterno">
+  <div class="titolo">
+    <p class="insegna">LUMINA · MULTISALA ESPERIENZIALE</p>
+    <h1 tabindex="-1">Siediti prima di&nbsp;arrivare</h1>
+  </div>
+  <div class="intro">
+    <p>Cinque sale sotto un unico tetto di pietra scura e noce, aperto sulla piazza da una vetrata alta due piani: IMAX, Dolby Atmos, Boutique VIP, 4K Laser e Family, ciascuna isolata acusticamente dalle altre.</p>
+    <p>Qui il posto non si sceglie su una griglia. Ti sollevi sopra l’edificio, entri nella sala del tuo film e provi ogni poltrona: vedi lo schermo esattamente da lì e puoi girarti a guardare tutta la sala.</p>
+    <div class="azioni"><button type="button" class="primo" data-vai="reception">Accedi alla Reception →</button><button type="button" class="secondo" data-vai="pianta">Esplora la pianta 5 sale</button></div>
+  </div>
+</section>
+
+<section id="reception">
+  <div class="banco">
+    <div id="invito" class="vuoto"><p aria-live="polite"></p><div class="azioni"><button type="button" class="primo" id="solleva">Sollevati sulle 5 Sale ↑</button><button type="button" class="secondo" id="diretto"></button></div></div>
+  </div>
+  <div class="cartellone">
+    <h2 tabindex="-1">Oggi in sala</h2>
+    <div id="generi" role="group" aria-label="Filtra per genere"></div>
+    <div id="programma"></div>
+  </div>
+</section>
+
+<section id="pianta">
+  <div class="testata"><h2 tabindex="-1">Scegli una sala</h2><p>Sono tutte aperte: entra dove vuoi.</p></div>
+  <div id="etichette"></div>
+</section>
+
+<section id="sala">
+  <div id="barra-sala">
+    <div class="chi"><h2 tabindex="-1"></h2><p class="film"></p><p class="conto"></p></div>
+    <div class="ore"><span id="ore-nome">Orario</span><div id="ore-sala" role="group" aria-labelledby="ore-nome"></div></div>
+    <button type="button" class="secondo" data-vai="pianta">← Tutte le 5 sale</button>
+  </div>
+  <div id="file" aria-hidden="true"></div><div id="spunte" aria-hidden="true"></div>
+  <ul id="legenda"><li class="l">Libero</li><li class="o">Occupato</li><li class="t">Scelto da te</li></ul>
+  <div id="tip" hidden></div>
+</section>
+
+<section id="pov">
+  <div id="sguardi" role="group" aria-label="Dove guardare"><button type="button" data-guarda="schermo">Centra schermo</button><button type="button" data-guarda="intorno">Guardati intorno</button><button type="button" data-guarda="proiettore">Guarda il proiettore</button></div>
+  <p id="aiuto">Trascina per guardarti intorno (360°)</p>
+  <div id="hud"><div class="posto"><p class="dove"></p><p><span class="come"></span> <b class="prezzo"></b></p></div><div class="azioni"><button type="button" class="secondo" id="cambia">← Prova un altro posto</button><button type="button" class="primo" id="conferma-posto"></button></div></div>
+</section>
+
+<section id="conferma"><div id="foglio"></div></section>
+</main>
+<div id="attesa" role="status"><span></span></div>
+</body>
+</html>

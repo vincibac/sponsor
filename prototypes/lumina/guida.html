@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LUMINA Multisala · Visita guidata</title>
+  <link rel="stylesheet" href="../../css/guida-base.css">
+  <link rel="stylesheet" href="guida.css">
+  <script src="guida.js" defer></script>
+  <script src="../../js/guida-schermo.js?v=2" defer></script>
+</head>
+<body>
+  <header class="guide-top">
+    <a id="guide-back" href="../../index.html" aria-label="Torna alla vetrina">← Vetrina</a>
+    <span>PROGETTO 04 / SITI PER ATTIVITÀ</span>
+    <strong id="view-label">BIGLIETTERIA 3D</strong>
+  </header>
+  <main id="tour-stage">
+    <section id="cliente" class="tour is-active" aria-labelledby="lumina-title">
+      <aside class="story">
+        <p class="eyebrow">04 / PROTOTIPO INTERATTIVO · CINEMA IN 3D</p>
+        <h1>LUMINA Multisala</h1>
+        <h2 id="lumina-title">Provi il posto prima di prenotarlo</h2>
+        <p>La biglietteria di un cinema con cinque sale. Il cliente sceglie film e orario, vede l’edificio dall’alto, entra nella sala e si siede sulla poltrona che preferisce: lo schermo appare <strong>esattamente come da quel posto</strong>.</p>
+        <p>Parti da <strong>Accedi alla Reception</strong> e scegli un orario. Nella pianta clicca una sala, poi una poltrona libera. Da seduto <strong>trascina</strong> per guardarti intorno, quindi conferma e ricevi il biglietto.</p>
+        <details>
+          <summary>Come funzionerebbe la prenotazione reale?</summary>
+          <p>Film, orari e posti occupati arriverebbero dal gestionale del cinema. Alla conferma il posto verrebbe bloccato, il cliente pagherebbe online e riceverebbe il biglietto con un codice QR da mostrare all’ingresso.</p>
+        </details>
+        <details>
+          <summary>Per quali altre attività può funzionare?</summary>
+          <p>Teatri, auditorium, palazzetti, stadi, sale congressi e ristoranti: ovunque il cliente scelga un posto preciso e voglia sapere cosa vedrà da lì.</p>
+        </details>
+        <div class="live-card" aria-live="polite">
+          <span class="eyebrow">STAI ESPLORANDO</span>
+          <h3 id="lumina-action-title"></h3>
+          <p id="lumina-action-text"></p>
+        </div>
+        <p class="demo-note">Prototipo locale: film, posti occupati e biglietto sono dimostrativi. Nessun dato viene inviato e nessun importo addebitato.</p>
+      </aside>
+      <div class="demo-pane">
+        <div class="pane-head">
+          <button type="button" data-reload="client">Ricomincia</button>
+          <button type="button" data-expand>Schermo intero</button>
+        </div>
+        <iframe id="client-frame" title="Sito LUMINA Multisala" src="index.html" sandbox="allow-scripts allow-same-origin allow-forms" allow="fullscreen"></iframe>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
