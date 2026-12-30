@@ -52,9 +52,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const projects = [
         {
             name: 'Cantina Vespera',
-            guideUrl: 'vineria-guida.html',
+            guideUrl: 'prototypes/wine/guida.html',
             kind: 'Sito per attività · Concept',
-            image: 'prototypes/wine/foto vigna.jpg',
+            image: 'prototypes/wine/foto vigna.webp',
             url: 'prototypes/wine/index.html',
             description: 'Un sito narrativo per una cantina: presenta la famiglia, il territorio, i vini e le esperienze in vigna. Il percorso accompagna il visitatore dalla storia del marchio fino ai contatti.',
             features: [
@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             name: 'Forbici & Pettini',
-            guideUrl: 'barberia-guida.html',
+            guideUrl: 'prototypes/barberia/guida.html',
             kind: 'Sito per attività · Demo interattiva',
             image: 'prototypes/barberia/assets/salon-poster.webp',
             url: 'prototypes/barberia/index.html',
@@ -80,8 +80,23 @@ document.addEventListener('DOMContentLoaded', () => {
             ],
             note: 'Copia locale indipendente: non si collega al backend, non invia email e non salva le modifiche. Ricaricando la pagina si ripristinano i dati iniziali.'
         },
-        ...Array.from({ length: 4 }, (_, index) => ({
-            name: `Prossimo progetto ${String(index + 3).padStart(2, '0')}`,
+        {
+            name: 'Æthera Spa',
+            guideUrl: 'prototypes/spa/guida.html',
+            kind: 'Sito per attività · Esperienza immersiva',
+            image: 'prototypes/spa/assets/posters/poster_01.webp',
+            url: 'prototypes/spa/index.html',
+            description: 'Una passeggiata video immersiva in prima persona tra le cinque sale della SPA: vasche termali, bordo vasca, giardino segreto, suite botanica e santuario di coppia.',
+            features: [
+                'Loop ambientali 1080p e camminate in prima persona tra le 5 tappe della SPA.',
+                'Mini-planimetria SVG interattiva, scrubber del tour e modalità passeggiata continua.',
+                'Cambio atmosfera luminosa (Mattino, Ora dorata, Ora blu) e audio spaziale generativo.',
+                'Wellness Journey Builder per comporre il proprio rituale con richiesta prenotazione dimostrativa.'
+            ],
+            note: 'Copia locale indipendente: la richiesta di prenotazione nel drawer è simulata e non invia dati esterni.'
+        },
+        ...Array.from({ length: 3 }, (_, index) => ({
+            name: `Prossimo progetto ${String(index + 4).padStart(2, '0')}`,
             kind: 'Sito per attività · In preparazione',
             description: 'Questo spazio è riservato a un futuro sito per un’attività commerciale.',
             features: [],
@@ -177,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const barberGuide = document.getElementById('barber-guide-overlay');
     const barberGuideFrame = document.getElementById('barber-guide-frame');
     let barberGuideLauncher = null;
-    function openBarberGuide(launcher, guideUrl = 'barberia-guida.html') {
+    function openBarberGuide(launcher, guideUrl = 'prototypes/barberia/guida.html') {
         barberGuideLauncher = launcher;
         barberGuideFrame.src = guideUrl;
         barberGuide.hidden = false;

@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Forbici & Pettini · Visita guidata</title>
-  <link rel="stylesheet" href="barberia-guida.css">
-  <script src="barberia-guida.js" defer></script>
-<script src="guida-schermo.js?v=2" defer></script>
+  <link rel="stylesheet" href="../../css/guida-base.css">
+  <script src="guida.js" defer></script>
+  <script src="../../js/guida-schermo.js?v=2" defer></script>
 </head>
 <body>
-  <header class="guide-top"><a id="guide-back" href="index.html" aria-label="Torna alla vetrina">← Vetrina</a><span>PROGETTO 02 / SITI PER ATTIVITÀ</span><strong id="view-label">VISTA CLIENTE</strong></header>
+  <header class="guide-top"><a id="guide-back" href="../../index.html" aria-label="Torna alla vetrina">← Vetrina</a><span>PROGETTO 02 / SITI PER ATTIVITÀ</span><strong id="view-label">VISTA CLIENTE</strong></header>
   <main id="tour-stage">
     <section id="cliente" class="tour is-active" aria-labelledby="client-title">
       <aside class="story">
@@ -27,7 +27,7 @@
           <button type="button" data-switch="admin">Admin</button>
           <button type="button" data-reload="client">Ricomincia</button>
           <button type="button" data-expand>Schermo intero</button>
-        </div><iframe id="client-frame" title="Demo del sito vista cliente" src="prototypes/barberia/index.html" sandbox="allow-scripts allow-same-origin allow-forms"></iframe></div>
+        </div><iframe id="client-frame" title="Demo del sito vista cliente" src="index.html" sandbox="allow-scripts allow-same-origin allow-forms"></iframe></div>
     </section>
 
     <section id="amministrazione" class="tour admin-tour" aria-labelledby="admin-title">
@@ -44,7 +44,7 @@
           <button type="button" data-switch="client">Cliente</button>
           <button type="button" data-reload="admin">Ricomincia</button>
           <button type="button" data-expand>Schermo intero</button>
-        </div><iframe id="admin-frame" title="Demo dell’agenda amministrativa" data-src="prototypes/barberia/staff.html" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms"></iframe></div>
+        </div><iframe id="admin-frame" title="Demo dell’agenda amministrativa" data-src="staff.html" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms"></iframe></div>
     </section>
   </main>
   <div id="tour-curtain" aria-hidden="true"></div>

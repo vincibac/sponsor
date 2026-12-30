@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Æthera Spa · Visita guidata</title>
+  <link rel="stylesheet" href="../../css/guida-base.css">
+  <link rel="stylesheet" href="guida.css">
+  <script src="guida.js" defer></script>
+  <script src="../../js/guida-schermo.js?v=2" defer></script>
+</head>
+<body>
+  <header class="guide-top">
+    <a id="guide-back" href="../../index.html" aria-label="Torna alla vetrina">← Vetrina</a>
+    <span>PROGETTO 03 / SITI PER ATTIVITÀ</span>
+    <strong id="view-label">PASSEGGIATA IMMERSIVA</strong>
+  </header>
+  <main id="tour-stage">
+    <section id="cliente" class="tour is-active" aria-labelledby="spa-title">
+      <aside class="story">
+        <p class="eyebrow">03 / PROTOTIPO INTERATTIVO · SPA & WELLNESS</p>
+        <h1>Æthera Spa</h1>
+        <h2 id="spa-title">Passeggiata immersiva in prima persona</h2>
+        <p>Un sito esperienziale a singolo viewport che trasforma la visita digitale in una camminata continua tra le sale della SPA, con video ambientali 1080p, transizioni in prima persona e audio spaziale generativo.</p>
+        <p>Usa i varchi nello spazio, la rotella del mouse, la mini-planimetria SVG o lo scrubber per camminare da una sala all’altra. Puoi cambiare l’atmosfera luminosa (Mattino, Ora dorata, Ora blu) e comporre il tuo percorso nel drawer <strong>Il tuo rituale</strong>.</p>
+        <details>
+          <summary>Come funzionerebbe la prenotazione reale?</summary>
+          <p>Il costruttore del rituale calcola durata e valore complessivo in tempo reale mentre il visitatore esplora gli ambienti. In un sito in produzione si collega al gestionale della SPA per verificare la disponibilità delle cabine, confermare l’appuntamento e inviare voucher o promemoria.</p>
+        </details>
+        <details>
+          <summary>Per quali altre attività può funzionare?</summary>
+          <p>Hotel di charme, resort, centri termali, showroom d’architettura, gallerie, ristoranti esperienziali e location per eventi possono offrire una passeggiata immersiva simile, costruita sugli spazi reali dell’attività.</p>
+        </details>
+        <div class="live-card" aria-live="polite">
+          <span class="eyebrow">STAI ESPLORANDO</span>
+          <h3 id="spa-action-title">01 · La Sala d’Acqua</h3>
+          <p id="spa-action-text">Ingresso termale con due specchi d’acqua minerale a 36°C sotto il lucernario. Clicca i varchi luminosi nello spazio o usa le frecce per iniziare la camminata.</p>
+        </div>
+        <p class="demo-note">Prototipo locale: la richiesta di prenotazione nel drawer mostra una conferma simulata e non invia dati esterni.</p>
+      </aside>
+      <div class="demo-pane">
+        <div class="pane-head">
+          <button type="button" data-reload="client">Ricomincia</button>
+          <button type="button" data-expand>Schermo intero</button>
+        </div>
+        <iframe id="client-frame" title="Sito Æthera Spa" src="index.html" sandbox="allow-scripts allow-same-origin allow-forms" allow="fullscreen"></iframe>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

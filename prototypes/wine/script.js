@@ -99,7 +99,7 @@
 function setupWineExperience(reducedMotion) {
     const wines = {
         rosso: {
-            hoverEnd: 62, glass: 76, right: 22, left: 45,
+            hoverEnd: 62, pour: 85, glass: 76, right: 22, left: 45,
             name: "Vespera Rosso",
             chapters: [
                 ["La scelta dei grappoli", "Seguiamo la maturazione tra i filari e assaggiamo gli acini. Per il Rosso cerchiamo grappoli integri e ben maturi."],
@@ -114,7 +114,7 @@ function setupWineExperience(reducedMotion) {
             ]
         },
         bianco: {
-            hoverEnd: 78, glass: 59, right: 21, left: 45,
+            hoverEnd: 78, pour: 69, glass: 59, right: 21, left: 45,
             name: "Vespera Bianco",
             chapters: [
                 ["L’equilibrio dell’uva bianca", "Assaggiamo gli acini per scegliere il momento in cui maturità e freschezza si incontrano."],
@@ -129,7 +129,7 @@ function setupWineExperience(reducedMotion) {
             ]
         },
         rosato: {
-            hoverEnd: 76, glass: 76, right: 22, left: 40,
+            hoverEnd: 76, pour: 85, glass: 76, right: 22, left: 40,
             name: "Vespera Rosato",
             chapters: [
                 ["L’uva per il Rosato", "Scegliamo grappoli integri, nel momento in cui il frutto maturo conserva ancora vivacità."],
@@ -160,6 +160,7 @@ function setupWineExperience(reducedMotion) {
     const notes = Array.from(route.querySelectorAll("li"));
     const fruits = Array.from(trail.querySelectorAll(".wine-grapes img"));
     const portraitPhone = window.matchMedia("(max-width: 600px) and (orientation: portrait)");
+    const mobilePour = window.matchMedia("(max-width: 640px)");
     const menuLinks = document.querySelector(".wine-menu-links");
 
     const clamp = (number) => Math.min(1, Math.max(0, number));
@@ -167,16 +168,18 @@ function setupWineExperience(reducedMotion) {
     const smooth = (progress) => progress * progress * (3 - 2 * progress);
     const scenes = {
         bottiglia: { width: 172, height: 540, columns: 8, slots: 16 },
+        mescita: { width: 960, height: 540, columns: 3, slots: 6 },
         calice: { width: 340, height: 540, columns: 4, slots: 8 }
     };
     const photos = [
-        "foto%20vigna.jpg",
+        "foto%20vigna.webp",
         "bottiglie/{vino}/sequenze/uva.webp",
-        "botti%20vino.jpg",
-        "foto%20tavola.jpg"
+        "botti%20vino.webp",
+        "foto%20tavola.webp"
     ];
     const canvases = {
         bottiglia: experience.querySelector("[data-wine-bottle]"),
+        mescita: stage.querySelector("[data-wine-pour]"),
         calice: stage.querySelector("[data-wine-glass]")
     };
     const contexts = Object.fromEntries(Object.entries(canvases).map(([scene, canvas]) => [
@@ -190,13 +193,12 @@ function setupWineExperience(reducedMotion) {
     let update = 0;
     let geometry;
     let displayedTurn;
+    let displayedPour;
     let lastTick = 0;
-    const pourVideo = stage.querySelector("[data-wine-pour]");
-    const completedPours = new Set();
-    let activePour = null;
 
     function sheetFor(wine, scene, page) {
-        const url = `bottiglie/${wine}/animazione/${scene}-${String(page).padStart(2, "0")}.webp`;
+        const folder = scene === "mescita" && mobilePour.matches ? "animazione/mobile" : "animazione";
+        const url = `bottiglie/${wine}/${folder}/${scene}-${String(page).padStart(2, "0")}.webp`;
         const existing = sheetCache.get(url);
         if (existing) return existing;
         const image = new Image();
@@ -211,7 +213,8 @@ function setupWineExperience(reducedMotion) {
     }
 
     function getFrame(wine, scene, frame, count) {
-        const { columns, slots, width, height } = scenes[scene];
+        const { columns, slots } = scenes[scene];
+        const rows = slots / columns;
         const page = Math.floor(frame / slots);
         const last = Math.floor((count - 1) / slots);
         const sheet = sheetFor(wine, scene, page);
@@ -219,7 +222,9 @@ function setupWineExperience(reducedMotion) {
         if (page > 0) sheetFor(wine, scene, page - 1);
         const index = frame % slots;
         if (!sheet.ready) return null;
-        return [sheet.image, index % columns * width, Math.floor(index / columns) * height, width, height];
+        const cellWidth = sheet.image.naturalWidth / columns;
+        const cellHeight = sheet.image.naturalHeight / rows;
+        return [sheet.image, index % columns * cellWidth, Math.floor(index / columns) * cellHeight, cellWidth, cellHeight];
     }
 
     function paint(scene, index, count, angle = 0, zoom = 1) {
@@ -333,7 +338,6 @@ function setupWineExperience(reducedMotion) {
     }
 
     function selectWine(key, button) {
-        finishPour(false);
         const sameWine = selected?.button === button;
         selected?.button.setAttribute("aria-expanded", "false");
         if (sameWine) {
@@ -351,16 +355,13 @@ function setupWineExperience(reducedMotion) {
         }
         selected = { key, button, wine: wines[key] };
         displayedTurn = undefined;
+        displayedPour = undefined;
         menuLinks.hidden = false;
         button.setAttribute("aria-expanded", "true");
         experience.dataset.wine = key;
         title.textContent = selected.wine.name;
         canvases.bottiglia.setAttribute("aria-label", `Bottiglia di ${selected.wine.name}`);
-        pourVideo.setAttribute("aria-label", `Mescita di ${selected.wine.name}`);
-        if (!reducedMotion.matches && !completedPours.has(key)) {
-            pourVideo.src = `bottiglie/${key}/video/mescita-demo.mp4`;
-            pourVideo.load();
-        }
+        canvases.mescita.setAttribute("aria-label", `Mescita di ${selected.wine.name}`);
         canvases.calice.setAttribute("aria-label", `Calice di ${selected.wine.name}`);
 
         for (const [items, copy] of [[chapters, selected.wine.chapters], [notes, selected.wine.notes]]) {
@@ -380,6 +381,7 @@ function setupWineExperience(reducedMotion) {
         experience.hidden = false;
         measure();
         getFrame(key, "bottiglia", 0, selected.wine.hoverEnd + 1);
+        getFrame(key, "mescita", 0, selected.wine.pour);
         getFrame(key, "calice", 0, selected.wine.glass);
         title.focus({ preventScroll: true });
         title.scrollIntoView({ block: "start", behavior: "instant" });
@@ -389,6 +391,7 @@ function setupWineExperience(reducedMotion) {
     function measure() {
         if (!selected) return;
         const stageHeight = stage.clientHeight;
+        const journeyBounds = journey.getBoundingClientRect();
         const routeBounds = route.getBoundingClientRect();
         const width = routeBounds.width;
         const ratio = Math.min(devicePixelRatio || 1, 1.6);
@@ -400,6 +403,13 @@ function setupWineExperience(reducedMotion) {
             bottle.width = drawWidth;
             bottle.height = drawHeight;
             lastPaint.delete("bottiglia");
+        }
+        const pourWidth = mobilePour.matches ? 640 : scenes.mescita.width;
+        const pourHeight = mobilePour.matches ? 360 : scenes.mescita.height;
+        if (canvases.mescita.width !== pourWidth || canvases.mescita.height !== pourHeight) {
+            canvases.mescita.width = pourWidth;
+            canvases.mescita.height = pourHeight;
+            lastPaint.delete("mescita");
         }
 
         const stops = notes.map((note, index) => {
@@ -422,13 +432,10 @@ function setupWineExperience(reducedMotion) {
             stageHeight,
             top: parseFloat(getComputedStyle(document.querySelector(".site-header")).height),
             bottleTravel: Math.max(1, bottleSection.offsetHeight - bottleSection.firstElementChild.offsetHeight),
+            pourSpace: Math.max(1, routeBounds.top - journeyBounds.top),
             points,
             stops
         };
-        if (activePour) {
-            activePour.scrollY = Math.max(0, window.scrollY + journey.getBoundingClientRect().top - geometry.top);
-            window.scrollTo({ top: activePour.scrollY, behavior: "instant" });
-        }
         schedule();
     }
 
@@ -479,42 +486,6 @@ function setupWineExperience(reducedMotion) {
         return mix(previous, target, 1 - Math.exp(-elapsed / 46));
     }
 
-    function finishPour(remember = true) {
-        const playback = activePour;
-        if (!playback) return;
-        activePour = null;
-        playback.events.abort();
-        clearTimeout(playback.timeout);
-        if (remember) completedPours.add(playback.key);
-        pourVideo.pause();
-        pourVideo.hidden = true;
-        document.documentElement.classList.remove("is-pouring");
-        trail.hidden = false;
-        schedule();
-    }
-
-    function startPour(worldTop, headerHeight) {
-        const source = `bottiglie/${selected.key}/video/mescita-demo.mp4`;
-        if (pourVideo.getAttribute("src") !== source) pourVideo.src = source;
-        const playback = {
-            key: selected.key,
-            scrollY: Math.max(0, window.scrollY + worldTop - headerHeight),
-            events: new AbortController()
-        };
-        activePour = playback;
-        document.documentElement.classList.add("is-pouring");
-        window.scrollTo({ top: playback.scrollY, behavior: "instant" });
-        trail.hidden = true;
-        pourVideo.hidden = false;
-        const options = { signal: playback.events.signal };
-        const finish = () => { if (activePour === playback) finishPour(); };
-        pourVideo.addEventListener("ended", finish, options);
-        pourVideo.addEventListener("error", finish, options);
-        // A missing or stalled clip must not leave the visit locked.
-        playback.timeout = setTimeout(finish, 14000);
-        pourVideo.play().catch(finish);
-    }
-
     function draw(now) {
         update = 0;
         if (!selected || !geometry) return;
@@ -522,9 +493,8 @@ function setupWineExperience(reducedMotion) {
         const elapsed = Math.min(65, Math.max(1, now - lastTick));
         lastTick = now;
         if (reducedMotion.matches) {
-            finishPour(false);
             trail.hidden = false;
-            pourVideo.hidden = true;
+            canvases.mescita.hidden = true;
             paint("bottiglia", 0, wine.hoverEnd + 1);
             paint("calice", 0, wine.glass);
             return;
@@ -533,21 +503,30 @@ function setupWineExperience(reducedMotion) {
         const bottle = bottleSection.getBoundingClientRect();
         const world = journey.getBoundingClientRect();
         const routeTop = route.getBoundingClientRect().top;
-        const { top, stageHeight, bottleTravel } = geometry;
+        const { top, stageHeight, bottleTravel, pourSpace } = geometry;
         if (bottle.bottom > top && bottle.top < window.innerHeight) {
             displayedTurn = follow(displayedTurn, clamp((top - bottle.top) / bottleTravel), elapsed);
             renderBottle(wine, displayedTurn);
         }
         if (world.bottom <= top || world.top >= window.innerHeight) return;
 
-        if (activePour) return;
         const center = stageHeight / 2;
         const distance = top + center - routeTop;
-        if (!completedPours.has(selected.key) && world.top <= top + 1) {
-            startPour(world.top, top);
+        const pourTravel = Math.max(1, pourSpace - center);
+        const targetPour = clamp((top - world.top) / pourTravel);
+        const pouring = distance <= 0 || (displayedPour !== undefined && displayedPour < .995 && distance < stageHeight * .14);
+
+        if (pouring) {
+            displayedPour = follow(displayedPour, targetPour, elapsed);
+            canvases.mescita.hidden = false;
+            trail.hidden = true;
+            paint("mescita", displayedPour * (wine.pour - 1), wine.pour);
             return;
         }
-        trail.hidden = !completedPours.has(selected.key);
+
+        displayedPour = 1;
+        canvases.mescita.hidden = true;
+        trail.hidden = false;
         const stickyTop = Math.min(top, world.bottom - stageHeight);
         renderRoute(wine, Math.max(0, distance), top + center - stickyTop);
     }
@@ -584,12 +563,8 @@ function setupWineExperience(reducedMotion) {
     });
 
     if ("ResizeObserver" in window) new ResizeObserver(measure).observe(route);
-    window.addEventListener("scroll", () => {
-        if (activePour && Math.abs(window.scrollY - activePour.scrollY) > 1) {
-            window.scrollTo({ top: activePour.scrollY, behavior: "instant" });
-        }
-        schedule();
-    }, { passive: true });
+    window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", measure);
+    mobilePour.addEventListener("change", measure);
     reducedMotion.addEventListener("change", measure);
 }

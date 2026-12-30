@@ -842,10 +842,8 @@ h2 em {
 }
 
 .wine-pour-space {
-    height: calc(var(--stage-height) * .5);
+    height: calc(var(--stage-height) * 2.25);
 }
-
-html.is-pouring { overflow: hidden; overscroll-behavior: none; }
 
 .wine-stage-glass {
     --film-width: min(100%, calc(var(--stage-height) * 16 / 9));

@@ -1,0 +1,31 @@
+.guide-top {
+  border-bottom-color: #2f4b44;
+}
+.guide-top strong {
+  color: #9ed4c4;
+}
+.story {
+  background: #e6ece8;
+  color: #162420;
+}
+.story > .eyebrow {
+  color: #295c4e;
+}
+.live-card {
+  background: #132520;
+  color: #edf5f1;
+  border-left-color: #6ab59f;
+}
+.demo-note {
+  font-weight: 650;
+  color: #265447;
+}
+.demo-pane {
+  background: #0d1816;
+}
+.pane-head {
+  color: #b7dfd2;
+}
+.pane-head button {
+  border-color: #4f7e71;
+}
